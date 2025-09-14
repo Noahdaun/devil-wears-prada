@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> THE DEVIL WEARS PRADA Clip - Personal Assistant </title>
+  <style>
+    body { margin:0; font-family:sans-serif; background:#f5f8fa; color:#232340; }
+    .container {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      transition: all .2s;
+      min-height: 100vh;
+      background: #f5f8fa;
+    }
+    .container.horizontal {
+      max-width: 100vw;
+      margin: 0;
+      flex-direction: row;
+      min-height: 100vh;
+      height: 100vh;
+      background: #f5f8fa;
+    }
+    .left-panel {
+  width: 40%;
+  min-width: 320px;
+  background: #f5f8fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  z-index: 100;
+}
+
+    .right-panel {
+      width: 60%;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      border-left: 2px solid #dbeafe;
+      min-height: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 0;
+    }
+    #fixed-top-group, #fixed-top-group-vert {
+      width: 100%;
+      background: #f5f8fa;
+      box-shadow: 0 4px 16px #d5dae533;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 12px;
+    }
+    #player, #player-vert {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: none;
+      border-radius: 18px 18px 0 0;
+      background: #000;
+      box-shadow: 0 2px 10px #cdd4e7;
+      display: block;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    #fixed-controls, #fixed-controls-vert {
+      width: 100%;
+      background: #f5f8fa;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: 4px;
+    }
+    #progress, #progress-vert {
+      margin:12px 18px 8px 18px;
+      font-size:17px;
+      font-weight:500;
+      text-align:right;
+    }
+    #controls, #controls-vert {
+      display:flex;
+      gap:10px;
+      margin:0 18px 10px 18px;
+      align-items:center;
+      justify-content:center;
+    }
+    #controls button, #controls-vert button {
+      font-size:15px; padding:7px 14px; border-radius:10px; border:none;
+      background:#dbeafe; color:#232340; cursor:pointer;
+      transition: .13s;
+      white-space: nowrap;
+    }
+    #controls button.active, #controls-vert button.active { background:#232340; color:#fff; }
+    #mode-btn, #layout-btn, #mode-btn-vert, #layout-btn-vert {
+      font-size:14px; padding:6px 12px; border-radius:9px; border:none;
+      background:#fed7aa; color:#c2410c; cursor:pointer; margin-left:8px;
+      white-space: nowrap;
+    }
+    #mode-btn.active, #layout-btn.active, #mode-btn-vert.active, #layout-btn-vert.active { background:#c2410c; color:#fff;}
+    #subs-vert {
+      display:flex; flex-direction:column; gap:12px;
+      padding:0 0 24px 0;
+      width: 100%;
+      align-items: center;
+      flex: 1;
+      overflow-y: auto;
+      max-height: calc(100vh - 330px);
+      min-height: 0;
+    }
+    #subs {
+      display:flex; flex-direction:column; gap:12px;
+      padding:0 0 24px 0;
+      width: 100%;
+      align-items: stretch;
+    }
+    .sub-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      max-width: 100vw;
+      min-width: 0;
+      gap: 10px;
+      box-sizing: border-box;
+      margin: 0 auto;
+      transition: outline 0.15s, box-shadow 0.15s;
+    }
+    .sub-row.active {
+      outline: 3px solid #3b82f6 !important;
+      border-radius: 16px;
+      box-shadow: 0 0 0 2px #93c5fd66;
+      z-index: 1;
+    }
+    .sub-btn {
+      flex: 1 1 0%;
+      min-width: 0;
+      max-width: 100%;
+      font-size: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      background: #e0e7ff;
+      color: #232340;
+      text-align: left;
+      transition: .13s;
+      white-space: normal;
+      line-height: 1.3;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      box-sizing: border-box;
+    }
+    .hide-btn, .check-btn {
+      flex-shrink: 0;
+      min-width: 44px;
+      max-width: 44px;
+      height: 44px;
+      font-size: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .container.horizontal .sub-btn {
+      font-size: 30px;
+      padding: 18px 32px;
+    }
+    .container.horizontal .hide-btn,
+    .container.horizontal .check-btn {
+      font-size: 30px;
+      min-width: 52px;
+      max-width: 52px;
+      height: 52px;
+    }
+    .sub-btn:active { background:#a5b4fc; }
+    .sub-btn.learned { background:#a7f3d0; color:#157348; text-decoration:line-through; }
+    .hide-btn.active { color:#3b3b3b; }
+    .check-btn.checked { color:#22c55e; }
+    #vertical-root {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f5f8fa;
+      height: 100vh;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    #fixed-top-group-vert {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #f5f8fa;
+    }
+    @media (max-width: 900px) {
+      .container.horizontal .left-panel, .container.horizontal .right-panel { width: 100%; min-width:0;}
+      .container.horizontal { flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .container, .container.horizontal { flex-direction: column !important; max-width: 100vw !important; }
+      .left-panel, .right-panel { width: 100% !important; min-width:0;}
+      #fixed-top-group, #fixed-top-group-vert { border-radius:0 0 14px 14px; }
+      #player, #player-vert { border-radius:0;}
+      #fixed-controls, #fixed-controls-vert { border-radius:0 0 14px 14px;}
+      .sub-btn { font-size:15px; padding:12px;}
+      #progress, #progress-vert { font-size:14px;}
+      #vertical-root { max-width: 100vw; }
+      .sub-row { max-width: 100vw; }
+      .sub-btn { max-width: 98vw; }
+      .container.horizontal .sub-btn { font-size: 18px; }
+      .container.horizontal .hide-btn, .container.horizontal .check-btn { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="container">
+  <!-- 가로모드(좌우) 패널 -->
+  <div class="left-panel" id="left-panel" style="display:none">
+    <div id="fixed-top-group">
+      <iframe id="player" src="https://www.youtube.com/embed/jjiJ-aeBj9Y?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="fixed-controls">
+        <div id="progress"></div>
+        <div id="controls">
+          <button id="show-all" class="active">전체 보기</button>
+          <button id="show-learned">외웠음 보기</button>
+          <button id="mode-btn" class="active">한줄 재생</button>
+          <button id="layout-btn" title="세로모드로 전환">세로모드</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="right-panel" id="right-panel" style="display:none">
+    <div id="subs"></div>
+  </div>
+  <!-- 세로모드 패널 -->
+  <div id="vertical-root">
+    <div id="fixed-top-group-vert">
+      <iframe id="player-vert" src="https://www.youtube.com/embed/jjiJ-aeBj9Y?enablejsapi=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <div id="fixed-controls-vert">
+        <div id="progress-vert"></div>
+        <div id="controls-vert">
+          <button id="show-all-vert" class="active">전체 보기</button>
+          <button id="show-learned-vert">외웠음 보기</button>
+          <button id="mode-btn-vert" class="active">한줄 재생</button>
+          <button id="layout-btn-vert" title="가로모드로 전환">가로모드</button>
+        </div>
+      </div>
+    </div>
+    <div id="subs-vert"></div>
+  </div>
+</div>
+<script>
+const SUBS = [
+  {
+    "text": "Okay. First of all you and I answer the phones.",
+    "start": 4.505,
+    "end": 7.2
+  },
+  {
+    "text": "The phone must be answered every single time it rings.",
+    "start": 7.2,
+    "end": 10.48
+  },
+  {
+    "text": "Calls roll to voicemail and she gets very upset.",
+    "start": 10.48,
+    "end": 13.638
+  },
+  {
+    "text": "If I'm not here… Andrea, Andrea, you are chained to that desk.",
+    "start": 13.639,
+    "end": 17.52
+  },
+  {
+    "text": "Well, what if I need to…",
+    "start": 17.52,
+    "end": 20.036
+  },
+  {
+    "text": "What?",
+    "start": 20.037,
+    "end": 20.64
+  },
+  {
+    "text": "No. One time an assistant left the desk",
+    "start": 20.64,
+    "end": 23.119
+  },
+  {
+    "text": "because she sliced her hand open with a letter opener,",
+    "start": 23.119,
+    "end": 25.635
+  },
+  {
+    "text": "and Miranda missed Lagerfeld",
+    "start": 25.636,
+    "end": 27.519
+  },
+  {
+    "text": "just before he boarded a 17-hour flight to Australia.",
+    "start": 27.519,
+    "end": 30.72
+  },
+  {
+    "text": "She now works at TV Guide.",
+    "start": 30.72,
+    "end": 32.519
+  },
+  {
+    "text": "Man the desk at all times. Got it.",
+    "start": 34.48,
+    "end": 36.293
+  },
+  {
+    "text": "Uh…",
+    "start": 38.701,
+    "end": 39.447
+  },
+  {
+    "text": "Miranda Priestly's office.",
+    "start": 40.654,
+    "end": 41.987
+  },
+  {
+    "text": "No, she's not available. Who is it?",
+    "start": 42.64,
+    "end": 45.098
+  },
+  {
+    "text": "Yes, I will tell her you called yet again.",
+    "start": 48.079,
+    "end": 51.248
+  },
+  {
+    "text": "Right. Remember, you and I have totally different jobs.",
+    "start": 53.44,
+    "end": 55.863
+  },
+  {
+    "text": "I mean, you get coffee",
+    "start": 55.864,
+    "end": 57.76
+  },
+  {
+    "text": "and you run errands.",
+    "start": 57.76,
+    "end": 58.769
+  },
+  {
+    "text": "Yet I'm in charge of her schedule, her appointments and her expenses.",
+    "start": 58.77,
+    "end": 62.16
+  },
+  {
+    "text": "And, um, most importantly, um,",
+    "start": 62.16,
+    "end": 65.519
+  },
+  {
+    "text": "I get to go with her to Paris for Fashion Week in the fall.",
+    "start": 65.519,
+    "end": 68.082
+  },
+  {
+    "text": "I get to wear couture.",
+    "start": 68.64,
+    "end": 69.909
+  },
+  {
+    "text": "I go to all the shows and all the parties.",
+    "start": 69.91,
+    "end": 71.663
+  },
+  {
+    "text": "I meet all of the designers. It's divine.",
+    "start": 71.664,
+    "end": 74.211
+  },
+  {
+    "text": "Okay. Now stay here.",
+    "start": 75.759,
+    "end": 77.434
+  },
+  {
+    "text": "I'm going to the art department to give them the Book.",
+    "start": 77.435,
+    "end": 80.37
+  },
+  {
+    "text": "This is the Book.",
+    "start": 81.99,
+    "end": 83.085
+  },
+  {
+    "text": "Now it is a mock-up of everything in the\ncurrent issue",
+    "start": 84.24,
+    "end": 88.233
+  },
+  {
+    "text": "And we deliver it to Miranda's apartment every night,",
+    "start": 88.64,
+    "end": 90.696
+  },
+  {
+    "text": "and she retu— Don't touch it.",
+    "start": 91.124,
+    "end": 92.376
+  },
+  {
+    "text": "She returns it to us in the morning with her notes.",
+    "start": 92.377,
+    "end": 94.671
+  },
+  {
+    "text": "The second assistant is supposed to do this,",
+    "start": 96.583,
+    "end": 98.488
+  },
+  {
+    "text": "but Miranda is very private",
+    "start": 98.489,
+    "end": 99.68
+  },
+  {
+    "text": "and she does not like strangers in her house.",
+    "start": 99.68,
+    "end": 102.204
+  },
+  {
+    "text": "So until she decides that you're not a total psycho,",
+    "start": 102.205,
+    "end": 104.873
+  },
+  {
+    "text": "I get the lovely task of waiting around for the Book.",
+    "start": 105.439,
+    "end": 109.52
+  },
+  {
+    "text": "Oh Emily, what do I… / Deal with it.",
+    "start": 110.055,
+    "end": 112.809
+  },
+  {
+    "text": "Hello. Mrs. Priestly's office.",
+    "start": 118.719,
+    "end": 120.599
+  },
+  {
+    "text": "That's what I meant. Miranda Priestly's office.",
+    "start": 122.24,
+    "end": 124.623
+  },
+  {
+    "text": "Um, she's in a meeting. Can I please take a message?",
+    "start": 126.479,
+    "end": 129.471
+  },
+  {
+    "text": "Okay. Can you please spell Gabbana?",
+    "start": 133.538,
+    "end": 136.823
+  },
+  {
+    "text": "Hello? I guess not.",
+    "start": 138.4,
+    "end": 142.01
+  },
+  {
+    "text": "I guessed an eight and a half.",
+    "start": 143.76,
+    "end": 145.204
+  },
+  {
+    "text": "Um, wow.",
+    "start": 145.959,
+    "end": 147.101
+  },
+  {
+    "text": "That's very nice of you,",
+    "start": 147.102,
+    "end": 148.053
+  },
+  {
+    "text": "but I don't think I need these.",
+    "start": 148.054,
+    "end": 150.61
+  },
+  {
+    "text": "Miranda hired me. She knows what I look like.",
+    "start": 150.611,
+    "end": 153.396
+  },
+  {
+    "text": "Do you?",
+    "start": 153.397,
+    "end": 154.516
+  },
+  {
+    "text": "Emily. Emily.",
+    "start": 159.12,
+    "end": 161.81
+  },
+  {
+    "text": "She means you.",
+    "start": 163.519,
+    "end": 164.884
+  },
+  {
+    "text": "-We just cut on the bias.",
+    "start": 168.8,
+    "end": 170.069
+  },
+  {
+    "text": "-[Miranda] That's not what I asked you.",
+    "start": 170.48,
+    "end": 172.0
+  },
+  {
+    "text": "I couldn't have been clearer.",
+    "start": 172.0,
+    "end": 173.27
+  },
+  {
+    "text": "There you are, Emily. How many times do I have to scream your name?",
+    "start": 173.271,
+    "end": 176.0
+  },
+  {
+    "text": "actually, it's Andy.",
+    "start": 176.158,
+    "end": 177.427
+  },
+  {
+    "text": "My name is Andy. Andrea, but, uh, everybody calls me Andy.",
+    "start": 179.84,
+    "end": 183.308
+  },
+  {
+    "text": "I need 10 or 15 skirts from Calvin Klein.",
+    "start": 187.231,
+    "end": 190.096
+  },
+  {
+    "text": "Okay, what kind of skirts do you…",
+    "start": 190.48,
+    "end": 191.875
+  },
+  {
+    "text": "Please bore someone else with your questions.",
+    "start": 191.876,
+    "end": 194.559
+  },
+  {
+    "text": "And make sure we have Pier 59 at 8 a.m. tomorrow.",
+    "start": 194.56,
+    "end": 198.319
+  },
+  {
+    "text": "And remind Jocelyn I need to see a few of those satchels",
+    "start": 198.319,
+    "end": 200.994
+  },
+  {
+    "text": "that Marc is doing in the pony.",
+    "start": 200.995,
+    "end": 202.319
+  },
+  {
+    "text": "And then tell Simone I'll take Jackie",
+    "start": 202.319,
+    "end": 204.438
+  },
+  {
+    "text": "if Maggie isn't available.",
+    "start": 204.439,
+    "end": 205.756
+  },
+  {
+    "text": "Did Demarchelier confirm?",
+    "start": 205.757,
+    "end": 207.162
+  },
+  {
+    "text": "D-Demarchel… Demarchelier.",
+    "start": 208.798,
+    "end": 210.876
+  },
+  {
+    "text": "Did he… Get him on the phone.",
+    "start": 210.877,
+    "end": 212.799
+  },
+  {
+    "text": "Uh, okay. Okay.",
+    "start": 212.799,
+    "end": 214.711
+  },
+  {
+    "text": "And, Emily? / Yes?",
+    "start": 216.56,
+    "end": 219.369
+  },
+  {
+    "text": "That's all.",
+    "start": 231.2,
+    "end": 231.978
+  },
+  {
+    "text": "Do you have Demarchelier?",
+    "start": 243.768,
+    "end": 245.514
+  },
+  {
+    "text": "Uh, leave it.",
+    "start": 247.292,
+    "end": 249.292
+  },
+  {
+    "text": "I have Miranda Priestly calling.",
+    "start": 252.959,
+    "end": 254.84
+  },
+  {
+    "text": "I have Patrick!",
+    "start": 254.841,
+    "end": 256.523
+  },
+  {
+    "text": "talking..",
+    "start": 258.999,
+    "end": 274.08
+  },
+  {
+    "text": "Did she say which skirts?",
+    "start": 274.214,
+    "end": 275.651
+  },
+  {
+    "text": "No.",
+    "start": 275.652,
+    "end": 276.479
+  },
+  {
+    "text": "I… I tried to ask her.",
+    "start": 277.68,
+    "end": 278.966
+  },
+  {
+    "text": "You may never ask Miranda anything. Right.",
+    "start": 278.967,
+    "end": 281.633
+  },
+  {
+    "text": "I will deal with all of this,",
+    "start": 282.76,
+    "end": 284.08
+  },
+  {
+    "text": "and you will go to Calvin Klein.",
+    "start": 284.08,
+    "end": 285.318
+  },
+  {
+    "text": "Me?",
+    "start": 287.28,
+    "end": 287.899
+  },
+  {
+    "text": "Oh, I'm sorry. Do you have some prior commitment?",
+    "start": 287.9,
+    "end": 290.639
+  },
+  {
+    "text": "Some hideous skirt convention you have to go to?",
+    "start": 290.639,
+    "end": 293.066
+  }
+];
+
+
+
+
+
+
+const STORAGE_KEY = 'subStatus_asianfood_yt';
+let status = {};
+let mode = 'vertical'; // vertical | horizontal
+let playingSubIdx = null;
+let pausedSubIdx = null;
+let paused = false;
+let playMode = 'single';
+let timeoutId, player, playerVert, currentView = 'all';
+
+// 추가: 마지막 클릭 자막 index
+let selectedSubIdx = null;
+
+function loadStatus() {
+  try {
+    status = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    for (let i=0; i<SUBS.length; i++) {
+      if (!status[i]) status[i]={hide:false,learned:false};
+    }
+  } catch { status = {}; }
+}
+function saveStatus() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(status));
+}
+
+function renderSubs(view='all', mode='vertical') {
+  const subsDiv = (mode==='vertical') ? document.getElementById('subs-vert') : document.getElementById('subs');
+  subsDiv.innerHTML = '';
+  let learned = 0;
+  SUBS.forEach((sub, idx) => {
+    if (view==='learned' && !status[idx].learned) return;
+    if (status[idx].learned) learned++;
+    const row = document.createElement('div');
+    row.className = 'sub-row';
+    if (idx === selectedSubIdx) row.className += ' active';
+    const btn = document.createElement('button');
+    btn.className = 'sub-btn' + (status[idx].learned ? ' learned':'');
+    btn.innerText = status[idx].hide ? '🙈' : sub.text;
+    btn.onclick = () => playPauseOrRestartSub(idx, mode);
+    const hideBtn = document.createElement('button');
+    hideBtn.className = 'hide-btn' + (status[idx].hide ? ' active' : '');
+    hideBtn.innerText = '🙈';
+    hideBtn.title = status[idx].hide ? '자막 보이기' : '자막 숨기기';
+    hideBtn.onclick = (e) => {
+      status[idx].hide = !status[idx].hide;
+      saveStatus(); renderSubs(currentView, mode);
+      e.stopPropagation();
+    };
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'check-btn' + (status[idx].learned ? ' checked':'');
+    checkBtn.innerText = '✔️';
+    checkBtn.title = status[idx].learned ? '외웠음 해제' : '외웠음';
+    checkBtn.onclick = (e) => {
+      status[idx].learned = !status[idx].learned;
+      saveStatus(); renderSubs(currentView, mode);
+      e.stopPropagation();
+    };
+    row.appendChild(btn);
+    row.appendChild(hideBtn);
+    row.appendChild(checkBtn);
+    subsDiv.appendChild(row);
+  });
+  let percent = SUBS.length ? Math.round(learned/SUBS.length*100) : 0;
+  const prog = (mode==='vertical') ? document.getElementById('progress-vert') : document.getElementById('progress');
+  if (prog) prog.innerHTML =
+    `진행률: <b>${percent}%</b> (${learned}/${SUBS.length})`;
+}
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player');
+  playerVert = new YT.Player('player-vert');
+}
+window.onYouTubeIframeAPIReady = onYouTubeIframeAPIReady;
+
+// 클릭한 자막 줄만 테두리 남기고, 재생이 끝나도 유지
+function playPauseOrRestartSub(idx, mode='vertical') {
+  selectedSubIdx = idx;
+  renderSubs(currentView, mode);
+  const curPlayer = (mode === 'vertical') ? playerVert : player;
+  if (!curPlayer || !curPlayer.seekTo) return;
+  const state = curPlayer.getPlayerState();
+  if (playingSubIdx !== idx) {
+    playSubByMode(idx, mode);
+    playingSubIdx = idx;
+    pausedSubIdx = null;
+    paused = false;
+    return;
+  }
+  if (state === 1) {
+    curPlayer.pauseVideo();
+    if (timeoutId) clearTimeout(timeoutId);
+    paused = true;
+    pausedSubIdx = idx;
+    playingSubIdx = null;
+    return;
+  }
+  if (state === 2 && paused && pausedSubIdx === idx) {
+    playSubByMode(idx, mode);
+    playingSubIdx = idx;
+    paused = false;
+    pausedSubIdx = null;
+    return;
+  }
+  playSubByMode(idx, mode);
+  playingSubIdx = idx;
+  paused = false;
+  pausedSubIdx = null;
+}
+function playSubByMode(idx, mode='vertical') {
+  const curPlayer = (mode === 'vertical') ? playerVert : player;
+  let start = SUBS[idx].start;
+  let end;
+  if (playMode === 'single') {
+    end = SUBS[idx].end;
+  } else {
+    end = (SUBS[idx+1] ? SUBS[idx+1].end : SUBS[idx].end);
+  }
+  curPlayer.seekTo(start, true);
+  curPlayer.playVideo();
+  if (timeoutId) clearTimeout(timeoutId);
+  timeoutId = setTimeout(() => {
+    curPlayer.pauseVideo();
+    playingSubIdx = null;
+    paused = false;
+    pausedSubIdx = null;
+    // 재생 종료 시에도 selectedSubIdx는 그대로, outline 유지!
+  }, (end - start) * 1000);
+}
+function setLayout(newMode) {
+  mode = newMode;
+  const cont = document.getElementById('container');
+  if (mode === 'horizontal') {
+    cont.classList.add('horizontal');
+    document.getElementById('left-panel').style.display = '';
+    document.getElementById('right-panel').style.display = '';
+    document.getElementById('vertical-root').style.display = 'none';
+    renderSubs(currentView, 'horizontal');
+  } else {
+    cont.classList.remove('horizontal');
+    document.getElementById('left-panel').style.display = 'none';
+    document.getElementById('right-panel').style.display = 'none';
+    document.getElementById('vertical-root').style.display = '';
+    renderSubs(currentView, 'vertical');
+  }
+}
+function setHandlers() {
+  // 세로모드
+  document.getElementById('show-all-vert').onclick = function() {
+    currentView='all';
+    this.classList.add('active');
+    document.getElementById('show-learned-vert').classList.remove('active');
+    renderSubs('all', 'vertical');
+  };
+  document.getElementById('show-learned-vert').onclick = function() {
+    currentView='learned';
+    this.classList.add('active');
+    document.getElementById('show-all-vert').classList.remove('active');
+    renderSubs('learned', 'vertical');
+  };
+  document.getElementById('mode-btn-vert').onclick = function() {
+    if (playMode === 'single') {
+      playMode = 'next';
+      this.textContent = '다음줄까지 재생';
+      this.classList.add('active');
+    } else {
+      playMode = 'single';
+      this.textContent = '한줄 재생';
+      this.classList.remove('active');
+    }
+  };
+  document.getElementById('layout-btn-vert').onclick = function() {
+    setLayout('horizontal');
+  };
+  // 가로모드
+  document.getElementById('show-all').onclick = function() {
+    currentView='all';
+    this.classList.add('active');
+    document.getElementById('show-learned').classList.remove('active');
+    renderSubs('all', 'horizontal');
+  };
+  document.getElementById('show-learned').onclick = function() {
+    currentView='learned';
+    this.classList.add('active');
+    document.getElementById('show-all').classList.remove('active');
+    renderSubs('learned', 'horizontal');
+  };
+  document.getElementById('mode-btn').onclick = function() {
+    if (playMode === 'single') {
+      playMode = 'next';
+      this.textContent = '다음줄까지 재생';
+      this.classList.add('active');
+    } else {
+      playMode = 'single';
+      this.textContent = '한줄 재생';
+      this.classList.remove('active');
+    }
+  };
+  document.getElementById('layout-btn').onclick = function() {
+    setLayout('vertical');
+  };
+}
+window.onload = function() {
+  loadStatus();
+  setHandlers();
+  setLayout('vertical'); // 기본 세로모드
+  const tag = document.createElement('script');
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.body.appendChild(tag);
+};
+</script>
+</body>
+</html>
